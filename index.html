@@ -91,6 +91,11 @@ select{font:500 14px var(--f-body);color:var(--fg);background:var(--surface);bor
 .lg.off{color:var(--muted);text-decoration:line-through;opacity:.6}
 .lg.off .sw{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
 .lg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.excl summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--warn)}
+.excl summary .why{font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted);white-space:pre-wrap}
+.excl[open] summary{margin-bottom:10px}
+.excl .xt th,.excl .xt td{text-align:left}
+.excl .xt td:first-child{font-family:var(--f-mono);font-size:13px}
 .lghint{font-size:12px;color:var(--muted);margin:8px 0 0}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
 th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -218,6 +223,12 @@ td.pct .bar{margin-top:5px}
     </section>
 
     <p class="foot" id="foot"></p>
+
+    <details class="panel excl" id="excl" hidden>
+      <summary><span id="exclSum"></span><span class="why" id="exclWhy"></span></summary>
+      <p class="sub">El tablero ubica cada registro en el mes de su FECHA_FINAL, por eso las filas sin esa fecha (o sin LABOR) quedan afuera. Completalas en la planilla y tocá Actualizar. "Fila" es el número de fila en la Google Sheet.</p>
+      <div class="tbl-wrap"><table class="xt"><thead><tr><th>Fila</th><th>Labor</th><th>Contratista</th><th>FECHA_FINAL</th><th>TOTAL$</th><th>Motivo</th></tr></thead><tbody id="exclBody"></tbody></table></div>
+    </details>
   </div>
 </main>
 </div>
@@ -247,16 +258,17 @@ let lineChart=null, barChart=null; const hiddenLabs=new Set();
 
 /* ================= Lectura ================= */
 function parseCSV(text){
-  const out=[]; let row=[], f="", q=false;
+  const out=[]; let row=[], f="", q=false, n=0;
+  const push=()=>{ n++; if(row.some(x=>x.trim()!=="")){ row._n=n; out.push(row); } };
   for(let i=0;i<text.length;i++){
     const c=text[i];
     if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
     else if(c==='"') q=true;
     else if(c===','){ row.push(f); f=""; }
-    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=""; if(row.some(x=>x.trim()!=="")) out.push(row); row=[]; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=""; push(); row=[]; }
     else f+=c;
   }
-  if(f!==""||row.length){ row.push(f); if(row.some(x=>x.trim()!=="")) out.push(row); }
+  if(f!==""||row.length){ row.push(f); push(); }
   return out;
 }
 /* Números: detecta el formato de la planilla.
@@ -280,10 +292,13 @@ function num(s){
 }
 /* Fechas: la planilla usa D/M/AAAA; también acepta AAAA-MM-DD y Date(a,m,d) de Google */
 let DAY_FIRST=true;
+const MES_TXT = t => { const k=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().slice(0,3); const es=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], en=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"]; let i=es.indexOf(k); if(i<0) i=en.indexOf(k); if(i<0&&k==="set") i=8; return i; };
 function parts(s){
   s=String(s||"").trim(); let m;
   if((m=s.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})/))) return {y:+m[1],mo:+m[2],d:+m[3]};
   if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return {y:+m[1],mo:+m[2]-1,d:+m[3]};
+  if((m=s.match(/^(\d{5})(?:[.,]\d+)?$/))){ const d=new Date(Date.UTC(1899,11,30)+(+m[1])*864e5); return {y:d.getUTCFullYear(),mo:d.getUTCMonth(),d:d.getUTCDate()}; } /* número de serie de fecha */
+  if((m=s.match(/^(\d{1,2})[\s\/\-.]+([a-záéíóú]{3,})\.?[\s\/\-.]+(?:de\s+)?(\d{2,4})/i))){ const mo=MES_TXT(m[2]); if(mo>-1){ let y=+m[3]; if(y<100) y+=2000; return {y,mo,d:+m[1]}; } }
   if((m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))){ let y=+m[3]; if(y<100) y+=2000; const a=+m[1], b=+m[2]; return DAY_FIRST?{y,mo:b-1,d:a}:{y,mo:a-1,d:b}; }
   return null;
 }
@@ -307,11 +322,12 @@ function load(raw){
   if(missing.length) throw new Error("Faltan columnas: "+missing.join(", "));
   NUM_AR = detectNumFormat([].concat(t.map(r=>r[iTot]), iHa>-1?t.map(r=>r[iHa]):[]));
   DAY_FIRST = detectOrder(t.map(r=>r[iFin]).concat(iIni>-1?t.map(r=>r[iIni]):[]));
-  let sinFecha=0;
+  let sinFecha=0; const excluded=[];
+  const skip=(r,why)=>excluded.push({n:r._n, labor:(r[iLab]||"").trim(), cont:iCont>-1?(r[iCont]||"").trim():"", fin:(r[iFin]||"").trim(), total:(r[iTot]||"").trim(), why});
   rows=[];
   t.forEach(r=>{
-    const labor=(r[iLab]||"").trim(); if(!labor) return;
-    const fin=toDate(r[iFin]); if(!fin){ sinFecha++; return; }
+    const labor=(r[iLab]||"").trim(); if(!labor){ skip(r,"Sin LABOR"); return; }
+    const fin=toDate(r[iFin]); if(!fin){ sinFecha++; skip(r,(r[iFin]||"").trim()?"FECHA_FINAL no reconocida":"FECHA_FINAL vacía"); return; }
     const ini=iIni>-1?toDate(r[iIni]):null;
     rows.push({ labor, fin, ini, total:num(r[iTot]), ha:iHa>-1?num(r[iHa]):0,
       soc: iSoc>-1?siNo(r[iSoc]):"Sin dato",
@@ -328,7 +344,7 @@ function load(raw){
   const certs=new Set(rows.map(r=>r.cert)); F.cert=new Set([...F.cert].filter(c=>certs.has(c)));
   if(F.cont && !rows.some(r=>r.cont===F.cont)) F.cont="";
   if(F.soc && !rows.some(r=>r.soc===F.soc)) F.soc="";
-  return {sinFecha};
+  return {sinFecha, excluded, sheetRows:t.length};
 }
 
 /* ================= Filtros ================= */
@@ -512,11 +528,22 @@ function renderContList(){
 }
 document.getElementById("clearCont").onclick=()=>{F.cont="";update();};
 
+function renderExcluded(extra){
+  const ex=extra.excluded||[], box=document.getElementById("excl");
+  box.hidden=!ex.length; if(!ex.length) return;
+  const by={}; ex.forEach(e=>by[e.why]=(by[e.why]||0)+1);
+  document.getElementById("exclSum").textContent=`${ex.length} fila${ex.length>1?"s":""} de la planilla no entra${ex.length>1?"n":""} en el tablero`;
+  document.getElementById("exclWhy").textContent=Object.entries(by).map(([k,v])=>`${v} · ${k}`).join("   ");
+  const show=ex.slice(0,600);
+  document.getElementById("exclBody").innerHTML=show.map(e=>`<tr><td>${e.n??"—"}</td><td>${esc(e.labor||"—")}</td><td>${esc(e.cont||"—")}</td><td>${esc(e.fin||"(vacía)")}</td><td>${esc(e.total||"—")}</td><td>${esc(e.why)}</td></tr>`).join("")
+    + (ex.length>show.length?`<tr><td colspan="6" class="empty">y ${ex.length-show.length} más…</td></tr>`:"");
+}
+
 function renderFoot(extra){
   const bad=rows.filter(r=>r.inconsist).length, msgs=[];
   if(bad) msgs.push(`<b>${bad} registro${bad>1?"s":""}</b> con FECHA_FINAL anterior a FECHA_LABOR: se ubican en el mes de su FECHA_FINAL; conviene revisarlos en la hoja.`);
-  if(extra.sinFecha) msgs.push(`<b>${extra.sinFecha} fila${extra.sinFecha>1?"s":""}</b> sin FECHA_FINAL válida quedaron fuera del tablero.`);
-  document.getElementById("foot").innerHTML = msgs.join(" ") || "Todas las filas tienen FECHA_FINAL válida y coherente con la fecha de labor.";
+  document.getElementById("foot").innerHTML = msgs.join(" ") || "Todas las fechas finales son coherentes con la fecha de labor.";
+  renderExcluded(extra);
 }
 
 function update(){
@@ -564,7 +591,8 @@ async function sync(){
       lastExtra=load(csv); update(); renderFoot(lastExtra);
       document.getElementById("state").hidden=true; document.getElementById("dash").hidden=false;
       dot.className="dot";
-      txt.textContent=`En vivo · ${rows.length} registros · última lectura ${new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}`;
+      const nx=(lastExtra.excluded||[]).length;
+      txt.textContent=`En vivo · ${rows.length} registros${nx?` de ${lastExtra.sheetRows} filas (${nx} sin incluir, ver al final)`:""} · última lectura ${new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}`;
     }catch(e){ console.error(e); showError(/columnas|vac/i.test(e.message)?"La hoja no tiene el formato esperado. "+e.message:"Error al dibujar el tablero: "+e.message); }
   } else showError(err);
   busy=false;
