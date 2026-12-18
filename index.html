@@ -43,6 +43,11 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,4vw,38px);l
 .btn{font:600 14px var(--f-body);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:var(--hdr-fg);cursor:pointer;text-decoration:none}
 .btn:hover{background:rgba(255,255,255,.2)}
 .btn.primary{background:var(--hdr-fg);color:var(--hdr-1);border-color:transparent}
+.cur-switch{display:inline-flex;padding:3px;border-radius:9px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22)}
+.cur-switch button{font:700 14px var(--f-body);border:0;border-radius:6px;padding:7px 12px;background:transparent;color:var(--hdr-fg);cursor:pointer;font-variant-numeric:tabular-nums}
+.cur-switch button[aria-pressed="true"]{background:var(--hdr-fg);color:var(--hdr-1)}
+.cur-switch button:disabled{opacity:.45;cursor:not-allowed}
+.cur-switch button:focus-visible{outline:2px solid var(--hdr-fg);outline-offset:2px}
 .btn svg{width:16px;height:16px}
 .btn:focus-visible,.chip:focus-visible,select:focus-visible,.clear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -59,6 +64,16 @@ main{padding-block:22px 48px;display:grid;gap:20px}
 .chip .sw{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .chip .code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.labf{display:grid;gap:10px;min-width:0}
+.labf .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.labf .gsep{border-top:1px dashed var(--line)}
+.labf .lgrp{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:start}
+.labf .lgrp .gl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:8px}
+.chip.grp{font-weight:600;border-style:dashed}
+.chip.grp .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.grp[aria-pressed="true"]{border-style:solid;background:var(--accent-soft);border-color:var(--accent)}
+.chip.grp[aria-pressed="mixed"]{border-style:solid;border-color:var(--accent)}
+@media (max-width:520px){.labf .lgrp{grid-template-columns:1fr;gap:4px}.labf .lgrp .gl{padding-top:0}}
 .chip.all[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
 select{font:500 14px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%;min-width:0}
 .fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}
@@ -71,6 +86,29 @@ select{font:500 14px var(--f-body);color:var(--fg);background:var(--surface);bor
 .kpi .n{font-size:13px;color:var(--muted)}
 .kpi.lead{background:var(--accent-soft);border-color:transparent}
 .kpi.lead .v{color:var(--accent)}
+.costs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cost{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--radius);padding:14px 16px;min-width:0}
+.cost .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cost .v{line-height:1.2;font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.6vw,28px);color:var(--accent);font-variant-numeric:tabular-nums;margin-top:4px;overflow-wrap:anywhere}
+.cost .v small{white-space:nowrap;font-size:.6em;font-weight:700;color:var(--muted);margin-left:2px}
+.cost .n{font-size:13px;color:var(--muted)}
+.cost.nodata{border-left-color:var(--line)}
+.cost.nodata .v{color:var(--muted);font-size:clamp(16px,2vw,20px);font-weight:700}
+.cost.share{grid-column:span 2}
+.cost.share .meter{margin:8px 0 6px}
+.cost.amt{grid-column:span 2;border-left-color:var(--hdr-2)}
+.cost.amt .v{color:var(--hdr-2)}
+:root[data-theme="dark"] .cost.amt .v{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cost.amt .v{color:var(--accent)}}
+.cost .split{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.cost .split b{font-weight:700}
+@media (max-width:860px){.costs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cost.share{border-left-color:var(--hdr-2)}
+.cost.share .v{color:var(--hdr-2)}
+:root[data-theme="dark"] .cost.share .v{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cost.share .v{color:var(--accent)}}
+.cost .meter{height:6px;border-radius:3px;background:var(--surface-2);margin:6px 0 4px;overflow:hidden}
+.cost .meter i{display:block;height:100%;background:var(--accent)}
 
 .chart-box{position:relative;height:320px}
 .grid2{display:grid;grid-template-columns:3fr 2fr;gap:20px}
@@ -84,6 +122,7 @@ select{font:500 14px var(--f-body);color:var(--fg);background:var(--surface);bor
 .tbl-wrap th:first-child,.tbl-wrap td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:inset -1px 0 0 var(--line)}
 .tbl-wrap thead th:first-child{z-index:3;box-shadow:inset -1px 0 0 var(--line),inset 0 -1px 0 var(--line)}
 .tbl-wrap tbody tr:last-child td{border-bottom:0}
+.tbl-wrap th,.tbl-wrap td:not(:first-child){white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px}
 .lg{font:500 13px var(--f-body);display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-align:left;max-width:100%}
 .lg .sw{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
@@ -135,6 +174,75 @@ td.pct .bar{margin-top:5px}
 .state h2{font-family:var(--f-display);margin:0 0 6px;font-size:20px}
 .state p{margin:0 auto;max-width:62ch;color:var(--muted)}
 
+.pie-head{margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+.pie-wrap{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:24px;align-items:center}
+.pie-box{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin-inline:auto}
+.pie-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.pie-center .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pie-center .v{font-family:var(--f-display);font-weight:800;font-size:clamp(16px,2.2vw,22px);font-variant-numeric:tabular-nums}
+.pie-list{display:grid;gap:2px;min-width:0;list-style:none;margin:0;padding:0}
+.pie-list li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.pie-list li:last-child{border-bottom:0}
+.pie-list .sw{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.pie-list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pie-list .nm .code{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:6px}
+.pie-list .nm small{color:var(--muted);font-size:12px;margin-left:6px}
+.pie-list .amt{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.pie-list .pc{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:3.6em}
+.pie-list li.other .nm{color:var(--muted)}
+.pie-list li.grp{background:var(--accent-soft);border-radius:6px;border-bottom-color:transparent}
+.hbars{display:grid;gap:7px}
+.hb.cph .fill{background:var(--hdr-2)}
+:root[data-theme="dark"] .hb.cph .fill{background:var(--hdr-3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hb.cph .fill{background:var(--hdr-3)}}
+.sum-t{min-width:640px}
+.grid2.even{grid-template-columns:1fr 1fr}
+.sum-t.rk{min-width:460px}
+.sum-t.rk td,.sum-t.rk th{padding-inline:8px}
+.sum-t.rk th:first-child,.sum-t.rk td:first-child{width:2.4em;text-align:center;font-family:var(--f-mono);font-size:12px}
+.sum-t.rk td:nth-child(2){font-weight:600;white-space:normal;min-width:120px;text-align:left}
+.sum-t.rk td:nth-child(3){text-align:left;color:var(--muted);white-space:normal;font-size:13px}
+#campoRanks .tbl-wrap{max-height:none}
+.sum-t.rk th:nth-child(2),.sum-t.rk th:nth-child(3){text-align:left}
+.sum-t.rk td:nth-child(4){font-weight:700}
+@media (max-width:860px){.grid2.even{grid-template-columns:1fr}}
+.tbl-wrap .sum-t thead th{background:var(--hdr-2);color:var(--hdr-fg);box-shadow:none}
+.tbl-wrap .sum-t thead th:first-child{box-shadow:inset -1px 0 0 rgba(255,255,255,.15)}
+.sum-t th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.sum-t th button::after{content:"↕";opacity:.45;font-size:11px}
+.sum-t th[aria-sort="descending"] button::after{content:"↓";opacity:1}
+.sum-t th[aria-sort="ascending"] button::after{content:"↑";opacity:1}
+.sum-t th button:focus-visible{outline:2px solid var(--hdr-fg);outline-offset:2px;border-radius:3px}
+.sum-t tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))}
+.sum-t td.cph{font-weight:600}
+.hb{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr);gap:12px;align-items:center;font-size:13px}
+.hb .lbl{text-align:right;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.hb .lbl .code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-right:5px}
+.hb .lbl small{display:block;color:var(--muted);font-size:11px}
+.hb .track{display:flex;align-items:center;gap:8px;min-width:0}
+.hb .fill{height:22px;border-radius:4px;background:var(--accent);min-width:3px;flex:none}
+.hb.grp .fill{background:var(--hdr-2)}
+.hb .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb.grp .lbl{font-weight:600}
+@media (max-width:520px){.hb{grid-template-columns:1fr;gap:3px}.hb .lbl{text-align:left}}
+.tgrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.pie-head .tgrow{margin:0}
+.toggle.sm{font-size:12px;padding:5px 10px 5px 6px}
+.toggle.sm .knob{width:30px;height:18px}
+.toggle.sm .knob::after{width:12px;height:12px}
+.toggle.sm[aria-pressed="true"] .knob::after{transform:translateX(12px)}
+.sum-t tr.grp td{font-weight:600}
+.sum-t tr.grp td:first-child small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.hb.grp.cph .fill{background:var(--accent)}
+.toggle{font:600 13px var(--f-body);display:inline-flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.toggle .knob{width:34px;height:20px;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);position:relative;flex:none;transition:background .2s}
+.toggle .knob::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.toggle[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.toggle[aria-pressed="true"] .knob{background:var(--accent)}
+.toggle[aria-pressed="true"] .knob::after{transform:translateX(14px);background:var(--surface)}
+.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:860px){.pie-wrap{grid-template-columns:1fr}.pie-box{max-width:280px}}
+@media (max-width:520px){.pie-list li{grid-template-columns:12px minmax(0,1fr) auto}.pie-list .sw{grid-row:1}.pie-list .nm{grid-column:2;grid-row:1;white-space:normal}.pie-list .pc{grid-column:3;grid-row:1}.pie-list .amt{grid-column:2;grid-row:2;text-align:left;margin-top:-2px}}
 @media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.chart-box{height:280px}}
 @media (max-width:520px){.frow{grid-template-columns:1fr;gap:4px}.flbl{padding-top:0}.tbl-wrap td:first-child .lab{min-width:150px;max-width:170px;white-space:normal}.panel{padding:14px}}
 @media (max-width:420px){.wrap{padding-inline:16px}.btn span.t{display:none}}
@@ -151,6 +259,9 @@ td.pct .bar{margin-top:5px}
       <div class="sync"><span class="dot wait" id="dot"></span><span id="syncTxt">Conectando con la planilla…</span></div>
     </div>
     <div class="actions">
+      <div class="cur-switch" id="curSwitch" role="group" aria-label="Moneda del tablero">
+        <button type="button" data-cur="ARS" aria-pressed="true">$ Pesos</button><button type="button" data-cur="USD" aria-pressed="false">U$S Dólares</button>
+      </div>
       <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1SrLXjOh6mmOZVPJWKt3QxiOA3hFXAGtzHJa9mqWCb8I/edit" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg><span class="t">Abrir Google Sheet</span></a>
       <button class="btn" id="reload" type="button">
@@ -174,24 +285,48 @@ td.pct .bar{margin-top:5px}
       <div class="frow"><span class="flbl">En sociedad</span><div class="chips" id="f-soc"></div></div>
       <div class="frow"><span class="flbl">Certificación</span><div class="chips" id="f-cert"></div></div>
       <div class="frow"><span class="flbl">Contratista</span><div class="chips"><select id="f-cont" aria-label="Contratista"></select></div></div>
-      <div class="frow"><span class="flbl">Labor</span><div class="chips" id="f-lab"></div></div>
+      <div class="frow"><span class="flbl">Labor</span><div class="labf" id="f-lab"></div></div>
       <div class="fbar"><span id="fsum"></span><button class="clear" id="clear" type="button">Quitar filtros</button></div>
     </section>
 
     <section class="kpis" id="kpis"></section>
+    <section class="costs" id="costs" aria-label="Costo promedio por hectárea de las labores principales"></section>
 
     <section class="panel">
-      <h2>Evolución mensual del total $</h2>
+      <div class="pie-head">
+        <div><h2>Tipos de labores (<span class="cur">$</span>)</h2>
+        <p class="sub" id="pieSub">Participación de cada labor en el total $ con los filtros aplicados.</p></div>
+        <button class="toggle" id="pieGroup" type="button" aria-pressed="false" title="Suma en una sola porción las siembras (2.x), la resiembra y el plus inoculación"><span class="knob"></span><span>Unificar siembras</span></button>
+      </div>
+      <div class="pie-wrap">
+        <div class="pie-box"><canvas id="pieChart" aria-label="Gráfico circular de participación de cada labor en el total en pesos"></canvas>
+          <div class="pie-center"><span class="k">Total <span class="cur">$</span></span><span class="v" id="pieTotal">—</span></div></div>
+        <ul class="pie-list" id="pieList"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="pie-head">
+        <div><h2>Hectáreas trabajadas por tipo de labor</h2>
+        <p class="sub" id="haSub">Hectáreas de cada labor con los filtros aplicados, de mayor a menor.</p></div>
+        <button class="toggle" id="haGroup" type="button" aria-pressed="false" title="Suma en una sola barra las hectáreas de siembras (2.x) y resiembra. Plus inoculación no suma hectáreas."><span class="knob"></span><span>Unificar siembras</span></button>
+      </div>
+      <div class="hbars" id="haBars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Evolución mensual del total <span class="cur">$</span></h2>
       <p class="sub">Total de cada mes con los filtros aplicados, sin separar por labor. Mes según FECHA_FINAL. Si elegís meses, se muestran solo esos.</p>
       <div class="chart-box"><canvas id="lineChart" aria-label="Curva del total en pesos por mes"></canvas></div>
     </section>
 
     <section class="panel">
-      <h2>Total $ mensual por labor</h2>
+      <h2>Total <span class="cur">$</span> mensual por labor</h2>
       <p class="sub">Mismo total mensual, apilado por labor. Tocá una labor debajo del gráfico para tacharla: el total de cada mes se recalcula sin ella.</p>
       <div class="chart-box"><canvas id="barChart" aria-label="Barras apiladas del total en pesos por mes y labor"></canvas></div>
       <div class="legend" id="barLegend" aria-label="Labores del gráfico"></div>
     </section>
+
 
     <div class="note" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
@@ -200,25 +335,54 @@ td.pct .bar{margin-top:5px}
 
     <div class="grid2">
       <section class="panel">
-        <h2>Hectáreas y costo por labor</h2>
-        <p class="sub">Ordenadas por total $, de mayor a menor. Cada fila es independiente: las hectáreas no se suman entre labores.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>Labor</th><th>Hectáreas</th><th>Total $</th><th>% $</th><th>$ / ha</th><th>Reg.</th></tr></thead>
-            <tbody id="tbody"></tbody>
-          </table>
-        </div>
+        <h2>Costo por hectárea (<span class="cur">$</span>/ha) según tipo de labor</h2>
+        <div class="tgrow"><button class="toggle sm" id="cphGS" type="button" aria-pressed="false" title="Una sola barra para siembras, resiembra y plus inoculación"><span class="knob"></span><span>Unificar siembras</span></button><button class="toggle sm" id="cphGP" type="button" aria-pressed="false" title="Una sola barra para pulverización terrestre, aérea y selectiva"><span class="knob"></span><span>Unificar pulverizaciones</span></button></div>
+        <p class="sub">Total de cada labor ÷ sus hectáreas, con los filtros aplicados. De mayor a menor. No incluye carretón, arreglo de caminos ni reparaciones, porque sus hectáreas no son reales.</p>
+        <div class="hbars" id="cphBars"></div>
       </section>
       <section class="panel">
-        <h2>Total $ por contratista</h2>
-        <p class="sub">Con los filtros aplicados.</p>
+        <h2>Total <span class="cur">$</span> por contratista</h2>
+        <p class="sub">Los 10 de mayor importe, con los filtros aplicados.</p>
         <div class="rank" id="rank"></div>
       </section>
     </div>
 
     <section class="panel">
+      <div class="pie-head"><h2>Resumen por tipo de labor</h2>
+        <div class="tgrow"><button class="toggle sm" id="sumGS" type="button" aria-pressed="false" title="Una sola fila para siembras, resiembra y plus inoculación"><span class="knob"></span><span>Unificar siembras</span></button><button class="toggle sm" id="sumGP" type="button" aria-pressed="false" title="Una sola fila para pulverización terrestre, aérea y selectiva"><span class="knob"></span><span>Unificar pulverizaciones</span></button></div></div>
+      <p class="sub">Tocá un título para ordenar. Precio unitario = total de la labor ÷ sus hectáreas. Cada fila es independiente: las hectáreas no se suman entre labores.</p>
+      <div class="tbl-wrap">
+        <table class="sum-t">
+          <thead><tr>
+            <th data-sort="name" aria-sort="none"><button type="button">Labor</button></th>
+            <th data-sort="cph" aria-sort="none"><button type="button"><span class="cur">$</span> / ha</button></th>
+            <th data-sort="ha" aria-sort="none"><button type="button">Hectáreas</button></th>
+            <th data-sort="t" aria-sort="descending"><button type="button">Total <span class="cur">$</span></button></th>
+            <th data-sort="t" aria-sort="none" class="nosort">% <span class="cur">$</span></th>
+            <th data-sort="n" aria-sort="none"><button type="button">Reg.</button></th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid2 even" id="campoRanks">
+      <section class="panel">
+        <h2>10 campos con mayor costo de labores</h2>
+        <p class="sub">Total <span class="cur">$</span> de labores del campo ÷ sus hectáreas sembradas.</p>
+        <div class="tbl-wrap"><table class="sum-t rk"><thead><tr><th>#</th><th>Campo</th><th>Ingeniero</th><th><span class="cur">$</span> / ha</th><th>Ha sembradas</th></tr></thead><tbody id="rkHigh"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <h2>10 campos con menor costo de labores</h2>
+        <p class="sub">Total <span class="cur">$</span> de labores del campo ÷ sus hectáreas sembradas.</p>
+        <div class="tbl-wrap"><table class="sum-t rk"><thead><tr><th>#</th><th>Campo</th><th>Ingeniero</th><th><span class="cur">$</span> / ha</th><th>Ha sembradas</th></tr></thead><tbody id="rkLow"></tbody></table></div>
+      </section>
+    </div>
+    <p class="foot" id="rkNote"></p>
+
+    <section class="panel">
       <div class="listhead"><h2>Costos por contratista</h2><button class="clear" id="clearCont" type="button" hidden>Ver todos los contratistas</button></div>
-      <p class="sub" id="contSub">Todos los contratistas, de mayor a menor total $. Tocá uno para filtrar todo el tablero por ese contratista.</p>
+      <p class="sub" id="contSub">Todos los contratistas, de mayor a menor total <span class="cur">$</span>. Tocá uno para filtrar todo el tablero por ese contratista.</p>
       <div class="contlist" id="contlist"></div>
     </section>
 
@@ -247,14 +411,18 @@ const REFRESH_MIN = 5;
 const PALETTE = {"1.1":"#3f9e5a","1.2":"#7cc58b","1.3":"#1f6e5c","3.2":"#b9a33a","4.1":"#c27b2c","4.2":"#e0a95e","5.1":"#8a5a3b","10":"#7d8792","12.1":"#5d7fa8","17.1":"#a3577a","31.1":"#2f7f9e"};
 const EXTRA = ["#6b8f3a","#9d6fb0","#c45d4a","#4a8f8a","#a88b5c","#5f6fb5","#b5795f","#3f8a6b"];
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const fmt$ = n => "$ " + Math.round(n).toLocaleString("es-AR");
+let CUR="ARS", CS="$", HAS_USD=false;
+try{ if(localStorage.getItem("mani-moneda")==="USD") CUR="USD"; }catch(e){}
+const fmt$ = n => CS+"\u00a0" + (CUR==="USD" ? n.toLocaleString("es-AR",{minimumFractionDigits:0,maximumFractionDigits:0}) : Math.round(n).toLocaleString("es-AR"));
+const fmtPU = n => CS+"\u00a0" + n.toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtHa = n => n.toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtM = n => { const a=Math.abs(n); if(a>=1e6) return "$ "+(n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1})+" M"; if(a>=1e3) return "$ "+(n/1e3).toLocaleString("es-AR",{maximumFractionDigits:0})+" mil"; return "$ "+Math.round(n); };
+const fmtM = n => { const a=Math.abs(n); if(a>=1e6) return CS+"\u00a0"+(n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1})+" M"; if(a>=1e3) return CS+"\u00a0"+(n/1e3).toLocaleString("es-AR",{maximumFractionDigits:a>=1e5?0:1})+" mil"; return CS+"\u00a0"+Math.round(n); };
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let rows=[], labors=[], laborMap={};
 const F = { mes:new Set(), soc:"", cert:new Set(), cont:"", lab:new Set() };
-let lineChart=null, barChart=null; const hiddenLabs=new Set();
+let lineChart=null, barChart=null, pieChart=null; const hiddenLabs=new Set();
+let GROUP_SIEMBRA=false; try{ GROUP_SIEMBRA=localStorage.getItem("mani-unificar-siembra")==="1"; }catch(e){}
 
 /* ================= Lectura ================= */
 function parseCSV(text){
@@ -316,8 +484,8 @@ function load(raw){
   const t=parseCSV(raw); if(!t.length) throw new Error("vacía");
   const H=t.shift().map(norm);
   const col = (...names) => { for(const n of names){ const i=H.indexOf(norm(n)); if(i>-1) return i; } for(const n of names){ const i=H.findIndex(h=>h.startsWith(norm(n))); if(i>-1) return i; } return -1; };
-  const iLab=col("LABOR"), iFin=col("FECHA_FINAL","FECHA FINAL"), iTot=col("TOTAL$","TOTAL"), iHa=col("HAS TRABAJADAS","HAS"),
-        iSoc=col("EN SOCIEDAD"), iCert=col("CERTIFICACION"), iCont=col("CONTRATISTA"), iIni=col("FECHA_LABOR","FECHA LABOR");
+  const iLab=col("LABOR"), iFin=col("FECHA_FINAL","FECHA FINAL"), iTot=col("TOTAL$","TOTAL"), iUsd=col("TOTALU$S","TOTAL U$S","TOTALUSD","TOTAL USD"), iPu=col("PRECIOUNITARIO$","PRECIO UNITARIO$"), iPuUsd=col("PRECIOUNITARIOU$S","PRECIO UNITARIO U$S","PRECIOUNITARIOUSD"), iHa=col("HAS TRABAJADAS","HAS"),
+        iSoc=col("EN SOCIEDAD"), iCert=col("CERTIFICACION"), iCont=col("CONTRATISTA"), iCampo=col("CAMPO"), iIng=col("INGENIERO"), iIni=col("FECHA_LABOR","FECHA LABOR");
   const missing=[["LABOR",iLab],["FECHA_FINAL",iFin],["TOTAL$",iTot]].filter(x=>x[1]<0).map(x=>x[0]);
   if(missing.length) throw new Error("Faltan columnas: "+missing.join(", "));
   NUM_AR = detectNumFormat([].concat(t.map(r=>r[iTot]), iHa>-1?t.map(r=>r[iHa]):[]));
@@ -329,12 +497,16 @@ function load(raw){
     const labor=(r[iLab]||"").trim(); if(!labor){ skip(r,"Sin LABOR"); return; }
     const fin=toDate(r[iFin]); if(!fin){ sinFecha++; skip(r,(r[iFin]||"").trim()?"FECHA_FINAL no reconocida":"FECHA_FINAL vacía"); return; }
     const ini=iIni>-1?toDate(r[iIni]):null;
-    rows.push({ labor, fin, ini, total:num(r[iTot]), ha:iHa>-1?num(r[iHa]):0,
+    rows.push({ labor, fin, ini, ars:num(r[iTot]), usd:iUsd>-1?num(r[iUsd]):0, puArs:iPu>-1?num(r[iPu]):0, puUsd:iPuUsd>-1?num(r[iPuUsd]):0, total:0, pu:0, ha:iHa>-1?num(r[iHa]):0,
       soc: iSoc>-1?siNo(r[iSoc]):"Sin dato",
       cert: iCert>-1?((r[iCert]||"").trim()||"Sin dato"):"Sin dato",
       cont: iCont>-1?((r[iCont]||"").trim()||"Sin dato"):"Sin dato",
+      campo: iCampo>-1?((r[iCampo]||"").trim()):"", ing: iIng>-1?((r[iIng]||"").trim()):"",
       inconsist: !!(ini && fin<ini) });
   });
+  HAS_USD = iUsd>-1;
+  if(!HAS_USD && CUR==="USD") CUR="ARS";
+  applyCurrency();
   const tot={}; rows.forEach(r=>tot[r.labor]=(tot[r.labor]||0)+r.total);
   labors=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).map((l,i)=>{ const s=splitLabor(l); return {key:l,...s,color:PALETTE[s.code]||EXTRA[i%EXTRA.length]}; });
   laborMap=Object.fromEntries(labors.map(l=>[l.key,l]));
@@ -348,6 +520,19 @@ function load(raw){
 }
 
 /* ================= Filtros ================= */
+/* Siembras: labores 2.x + Resiembra (20.x) + Plus inoculación (18.x).
+   Plus inoculación se hace sobre hectáreas ya sembradas: su importe suma, pero sus hectáreas
+   solo se cuentan cuando se la ve sola (no se suman a las de siembra en los agrupados). */
+const isInoc = l => /^18\./.test(l.code||"") || /plus\s*inocul/i.test(l.name||"");
+const isResiembra = l => /^20\./.test(l.code||"") || /resiembra/i.test(l.name||"");
+/* Labores de siembra cuyas hectáreas no se suman al total de hectáreas de siembra (se hacen sobre lo ya sembrado) */
+const noSumaHaSiembra = l => isInoc(l) || isResiembra(l);
+const isSiembraL = l => /^2\./.test(l.code||"") || /^20\./.test(l.code||"") || /resiembra/i.test(l.name||"") || isInoc(l);
+const LAB_GROUPS=[
+  {name:"Pulverizaciones", desc:"terrestre, aérea y selectiva (1.x)", test:l=>/^1\./.test(l.code||"")},
+  {name:"Siembras", desc:"labores de siembra (2.x), resiembra y plus inoculación", test:l=>isSiembraL(l)},
+  {name:"Labores primarias", desc:"doble acción, paratill, carpitec y rolo picador", test:l=>!isSiembraL(l) && (/^(4|5|31|17)\./.test(l.code||"") || /doble\s*acci|paratil|carpitec|rolo\s*picador/i.test(l.name||""))}
+];
 const passBase = r => (!F.mes.size||F.mes.has(monthKey(r.fin))) && (!F.soc||r.soc===F.soc) && (!F.cert.size||F.cert.has(r.cert)) && (!F.cont||r.cont===F.cont);
 const pass = r => passBase(r) && (!F.lab.size||F.lab.has(r.labor));
 const certSort = (a,b) => { const na=parseFloat(a), nb=parseFloat(b); if(!isNaN(na)&&!isNaN(nb)) return na-nb; if(a==="Sin dato") return 1; if(b==="Sin dato") return -1; return a.localeCompare(b,"es"); };
@@ -382,10 +567,31 @@ function renderFilters(){
   [...new Set(rows.map(r=>monthKey(r.fin)))].sort((a,b)=>a-b).forEach(k=>
     mes.appendChild(chip(mLabel(k), F.mes.has(k), ()=>{F.mes.has(k)?F.mes.delete(k):F.mes.add(k);update();})));
 
+  /* Labor: grupos que se seleccionan de una vez + labores individuales ordenadas por grupo */
   const lab=document.getElementById("f-lab"); lab.replaceChildren();
-  lab.appendChild(chip("Todas",!F.lab.size,()=>{F.lab.clear();update();},{all:true}));
-  labors.forEach(l=>lab.appendChild(chip(l.name, F.lab.has(l.key), ()=>{F.lab.has(l.key)?F.lab.delete(l.key):F.lab.add(l.key);update();},{color:l.color,code:l.code})));
-  if(F.lab.size){ const cl=document.createElement("button"); cl.type="button"; cl.className="clear inline"; cl.textContent="Quitar filtro de labores"; cl.onclick=()=>{F.lab.clear();update();}; lab.appendChild(cl); }
+  const groups=LAB_GROUPS.map(g=>({...g,keys:labors.filter(l=>g.test(l)).map(l=>l.key)})).filter(g=>g.keys.length);
+  const top=document.createElement("div"); top.className="grow";
+  top.appendChild(chip("Todas",!F.lab.size,()=>{F.lab.clear();update();},{all:true}));
+  groups.forEach(g=>{
+    const sel=g.keys.filter(k=>F.lab.has(k)).length, state= sel===g.keys.length?"true":sel?"mixed":"false";
+    const b=chip(g.name, state, ()=>{ if(state==="true") g.keys.forEach(k=>F.lab.delete(k)); else g.keys.forEach(k=>F.lab.add(k)); update(); });
+    b.classList.add("grp"); b.title=(state==="true"?"Quitar ":"Seleccionar ")+"todas: "+g.desc;
+    const n=document.createElement("span"); n.className="n"; n.textContent=sel&&sel<g.keys.length?`${sel}/${g.keys.length}`:g.keys.length; b.appendChild(n);
+    top.appendChild(b);
+  });
+  if(F.lab.size){ const cl=document.createElement("button"); cl.type="button"; cl.className="clear inline"; cl.textContent="Quitar filtro de labores"; cl.onclick=()=>{F.lab.clear();update();}; top.appendChild(cl); }
+  lab.appendChild(top);
+  const sep=document.createElement("div"); sep.className="gsep"; lab.appendChild(sep);
+  const used=new Set();
+  const sections=groups.map(g=>({name:g.name,items:labors.filter(l=>g.keys.includes(l.key)&&!used.has(l.key)&&used.add(l.key))}));
+  sections.push({name:"Otras",items:labors.filter(l=>!used.has(l.key))});
+  sections.filter(x=>x.items.length).forEach(x=>{
+    const row=document.createElement("div"); row.className="lgrp";
+    const gl=document.createElement("span"); gl.className="gl"; gl.textContent=x.name; row.appendChild(gl);
+    const ch=document.createElement("div"); ch.className="chips";
+    x.items.forEach(l=>ch.appendChild(chip(l.name, F.lab.has(l.key), ()=>{F.lab.has(l.key)?F.lab.delete(l.key):F.lab.add(l.key);update();},{color:l.color,code:l.code})));
+    row.appendChild(ch); lab.appendChild(row);
+  });
 
   const n=F.mes.size+(F.soc?1:0)+F.cert.size+(F.cont?1:0)+F.lab.size;
   document.getElementById("clear").hidden=!n;
@@ -401,15 +607,64 @@ function chartMonths(){ return F.mes.size ? [...F.mes].sort((a,b)=>a-b) : monthR
 function monthRange(rs){ if(!rs.length) return []; const ks=rs.map(r=>monthKey(r.fin)); const lo=Math.min(...ks), hi=Math.max(...ks); const o=[]; for(let k=lo;k<=hi;k++) o.push(k); return o; }
 function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
 
+/* Costo promedio por hectárea = total de esas labores ÷ sus hectáreas. Se agrupan por código. */
+const COST_CARDS=[
+  {name:"Pulverización", test:l=>/^1\./.test(l.code||""), note:"labores 1.x"},
+  {name:"Siembra", test:l=>isSiembraL(l), note:"siembras, resiembra y plus inoculación", haSkip:noSumaHaSiembra},
+  {name:"Arrancada", test:l=>/^6\./.test(l.code||""), note:"labores 6.x"},
+  {name:"Trilla", test:l=>/^7\./.test(l.code||""), note:"labores 7.x"}
+];
+function renderCosts(){
+  const base=rows.filter(passBase);   /* respeta mes, sociedad, certificación y contratista; no el filtro de labor */
+  document.getElementById("costs").innerHTML=COST_CARDS.map(c=>{
+    const L=r=>laborMap[r.labor]||{}; const x=base.filter(r=>c.test(L(r))), ha=x.reduce((s,r)=>s+(c.haSkip&&c.haSkip(L(r))?0:r.ha),0), t=x.reduce((s,r)=>s+r.total,0);
+    if(!x.length||!ha||!t) return `<div class="cost nodata"><div class="k">Costo prom. ${c.name}</div><div class="v">Sin costos cargados</div><div class="n">Aparece cuando haya registros con importe (${c.note})</div></div>`;
+    const v=CUR==="USD"?fmtPU(t/ha):fmt$(t/ha);
+    return `<div class="cost"><div class="k">Costo prom. ${c.name}</div><div class="v">${v}<small> / ha</small></div><div class="n">${fmtHa(ha)} ha · ${fmtM(t)}</div></div>`;
+  }).join("");
+}
+
+/* % de contratistas de siembra (2.x, resiembra, plus inoculación) que también hacen labores primarias:
+   doble acción (4.x), paratill (5.x), carpitec (31.x) y rolo picador (17.x) */
+const isPrimaria = l => /^(4|5|31|17)\./.test(l.code||"") || /doble\s*acci|paratil|carpitec|rolo\s*picador/i.test(l.name||"");
+function renderShare(){
+  const base=rows.filter(passBase), siem=new Set(), prim=new Set();
+  base.forEach(r=>{ const l=laborMap[r.labor]||{}; if(isSiembraL(l)) siem.add(r.cont); if(isPrimaria(l)) prim.add(r.cont); });
+  const both=[...siem].filter(c=>prim.has(c));
+  const el=document.createElement("div");
+  if(!siem.size){ el.className="cost share nodata"; el.innerHTML=`<div class="k">Contratistas de siembra con labores primarias</div><div class="v">Sin contratistas de siembra</div><div class="n">con los filtros aplicados</div>`; }
+  else{
+    const p=both.length/siem.size*100, BB=new Set(both);
+    el.className="cost share";
+    el.title="También hacen labores primarias: "+(both.length?both.join(", "):"ninguno");
+    el.innerHTML=`<div class="k">Contratistas de siembra con labores primarias</div><div class="v">${p.toLocaleString("es-AR",{maximumFractionDigits:1})}<small> %</small></div><div class="n">${both.length} de ${siem.size} contratistas de siembra hacen también doble acción, paratill, carpitec o rolo picador</div>`;
+  }
+  document.getElementById("costs").appendChild(el);
+
+  /* Importe de los contratistas que siembran y también hacen labores primarias */
+  const am=document.createElement("div");
+  if(!both.length){ am.className="cost amt nodata"; am.innerHTML=`<div class="k">Importe de contratistas de siembra + primarias</div><div class="v">Sin contratistas</div><div class="n">Ningún contratista de siembra hace también labores primarias con estos filtros</div>`; }
+  else{
+    const B=new Set(both); let ts=0, tp=0, to=0, tall=0;
+    base.forEach(r=>{ tall+=r.total; if(!B.has(r.cont)) return; const l=laborMap[r.labor]||{}; if(isSiembraL(l)) ts+=r.total; else if(isPrimaria(l)) tp+=r.total; else to+=r.total; });
+    const sum=ts+tp;
+    am.className="cost amt";
+    am.innerHTML=`<div class="k">Importe de contratistas de siembra + primarias</div><div class="v">${fmt$(sum)}</div>
+      <div class="split"><span>Siembra <b>${fmtM(ts)}</b></span><span>Primarias <b>${fmtM(tp)}</b></span><span>Otras labores de ellos <b>${fmtM(to)}</b></span></div>
+      <div class="n">Siembra y labores primarias de esos ${both.length} contratistas</div>`;
+  }
+  document.getElementById("costs").appendChild(am);
+}
+
 function renderKPIs(rs){
   const total=rs.reduce((s,r)=>s+r.total,0);
   const byM={}; rs.forEach(r=>{const k=monthKey(r.fin); byM[k]=(byM[k]||0)+r.total;});
   const top=Object.entries(byM).sort((a,b)=>b[1]-a[1])[0];
   const labs=new Set(rs.map(r=>r.labor));
   let haV="—", haN="Elegí una sola labor para ver sus hectáreas";
-  if(labs.size===1){ const ha=rs.reduce((s,r)=>s+r.ha,0); haV=fmtHa(ha)+" ha"; haN=(ha?fmt$(total/ha)+" / ha · ":"")+laborMap[[...labs][0]].name; }
+  if(labs.size===1){ const ha=rs.reduce((s,r)=>s+r.ha,0); haV=fmtHa(ha)+" ha"; haN=(ha?(CUR==="USD"?fmtPU(total/ha):fmt$(total/ha))+" / ha · ":"")+laborMap[[...labs][0]].name; }
   document.getElementById("kpis").innerHTML=`
-    <div class="kpi lead"><div class="k">Total $</div><div class="v">${fmt$(total)}</div><div class="n">${labs.size} labor${labs.size===1?"":"es"} · ${new Set(rs.map(r=>r.cont)).size} contratista${new Set(rs.map(r=>r.cont)).size===1?"":"s"}</div></div>
+    <div class="kpi lead"><div class="k">Total ${CS}</div><div class="v">${fmt$(total)}</div><div class="n">${labs.size} labor${labs.size===1?"":"es"} · ${new Set(rs.map(r=>r.cont)).size} contratista${new Set(rs.map(r=>r.cont)).size===1?"":"s"}</div></div>
     <div class="kpi"><div class="k">Mes de mayor gasto</div><div class="v">${top?mLabel(+top[0]):"—"}</div><div class="n">${top?fmt$(top[1]):"Sin datos"}</div></div>
     <div class="kpi"><div class="k">Hectáreas de la labor</div><div class="v">${haV}</div><div class="n">${esc(haN)}</div></div>
     <div class="kpi"><div class="k">Registros</div><div class="v">${rs.length.toLocaleString("es-AR")}</div><div class="n">filas de la hoja Labores</div></div>`;
@@ -447,7 +702,7 @@ function renderLine(rs, ms){
   const lbl={id:"lbl",afterDatasetsDraw(c){ const m=c.getDatasetMeta(0); drawValueLabels(c, m.data.map((p,i)=>({x:p.x,y:p.y,v:vals[i]})).filter(p=>p.v>0), 11); }};
   if(lineChart) lineChart.destroy();
   lineChart=new Chart(ctx,{type:"line",plugins:[lbl],
-    data:{labels:ms.map(mLabel),datasets:[{label:"Total $",data:vals,borderColor:acc,backgroundColor:g,fill:true,tension:.35,borderWidth:3,
+    data:{labels:ms.map(mLabel),datasets:[{label:"Total "+CS,data:vals,borderColor:acc,backgroundColor:g,fill:true,tension:.35,borderWidth:3,
       pointRadius:vals.map((_,i)=>i===last?6:4),pointBackgroundColor:vals.map((_,i)=>i===last?acc:surf),pointBorderColor:acc,pointBorderWidth:2,pointHoverRadius:7}]},
     options:{maintainAspectRatio:false,animation:{duration:350},layout:{padding:{top:topPad()+2,right:14,left:4}},
       plugins:{legend:{display:false},tooltip:{...tipOpts(),displayColors:false,callbacks:{label:i=>"Total: "+fmt$(i.raw)}}},scales:axisOpts()}});
@@ -482,15 +737,136 @@ function renderBars(rs, ms){
   });
 }
 
+/* ---------- Gráfico circular ---------- */
+const PIE_GREENS=["#2f5d27","#36a862","#6fdc6a","#2f8f78","#62d488","#1f9a1f","#58c9b0","#1e7a44","#57b846","#1d6b5a","#2bcf63","#8fd67f","#28b08f","#4e8f2e","#9fe3c4","#3c7d6b","#a6d96a","#177245","#7cc79a","#5aa36a"];
+const isSiembra = l => isSiembraL(l);
+function renderPie(rs){
+  const total=rs.reduce((s,r)=>s+r.total,0);
+  document.getElementById("pieTotal").textContent = total ? fmtM(total) : "—";
+  const btn=document.getElementById("pieGroup"); btn.setAttribute("aria-pressed",GROUP_SIEMBRA);
+  const by={}; rs.forEach(r=>by[r.labor]=(by[r.labor]||0)+r.total);
+  let items=Object.entries(by).filter(([,v])=>v>0).map(([k,v])=>{ const l=laborMap[k]||{key:k,code:"",name:k}; return {key:k,code:l.code,name:l.name,v,members:1}; });
+  const siembras=items.filter(isSiembra);
+  if(GROUP_SIEMBRA && siembras.length){
+    items=items.filter(i=>!isSiembra(i));
+    items.push({key:"__siembra",code:"",name:"Siembras (todas)",v:siembras.reduce((s,i)=>s+i.v,0),members:siembras.length,grp:true});
+  }
+  items.sort((a,b)=>b.v-a.v);
+  const main=items.filter(i=>total&&i.v/total>=0.01), small=items.filter(i=>!(total&&i.v/total>=0.01));
+  const slices=main.map((i,n)=>({...i,color:PIE_GREENS[n%PIE_GREENS.length]}));
+  if(small.length) slices.push({key:"__otras",name:`Otras labores (<1% c/u)`,v:small.reduce((s,i)=>s+i.v,0),members:small.length,other:true,color:css("--line")});
+  document.getElementById("pieSub").textContent = GROUP_SIEMBRA
+    ? `Participación en el total ${CS} con los filtros aplicados. Las ${siembras.length} labores de siembra (2.x, resiembra y plus inoculación) están sumadas en una sola porción.`
+    : `Participación de cada labor en el total ${CS} con los filtros aplicados.`;
+  const pct=v=>total?v/total*100:0, fp=v=>pct(v).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+  const ul=document.getElementById("pieList");
+  ul.innerHTML = slices.length ? slices.map(i=>`<li class="${i.other?"other":""}${i.grp?" grp":""}" style="--c:${i.color}" title="${esc((i.code?i.code+" ":"")+i.name)}">
+      <span class="sw"></span><span class="nm">${i.code&&!i.other?`<span class="code">${esc(i.code)}</span>`:""}${esc(i.name)}${(i.grp||i.other)?`<small>${i.members} labor${i.members===1?"":"es"}</small>`:""}</span>
+      <span class="amt">${fmtM(i.v)}</span><span class="pc">${fp(i.v)}</span></li>`).join("")
+    : '<li class="other"><span></span><span class="nm">No hay registros con estos filtros.</span></li>';
+  if(typeof Chart==="undefined") return;
+  if(pieChart) pieChart.destroy();
+  pieChart=new Chart(document.getElementById("pieChart"),{type:"doughnut",
+    data:{labels:slices.map(i=>(i.code&&!i.other?i.code+" ":"")+i.name),datasets:[{data:slices.map(i=>i.v),backgroundColor:slices.map(i=>i.color),borderColor:css("--surface"),borderWidth:2,hoverOffset:6}]},
+    options:{maintainAspectRatio:true,cutout:"58%",animation:{duration:350},plugins:{legend:{display:false},
+      tooltip:{...tipOpts(),callbacks:{label:c=>` ${fmt$(c.raw)} · ${fp(c.raw)}`}}}}});
+}
+document.getElementById("pieGroup").onclick=()=>{ GROUP_SIEMBRA=!GROUP_SIEMBRA; try{localStorage.setItem("mani-unificar-siembra",GROUP_SIEMBRA?"1":"0");}catch(e){} renderPie(rows.filter(pass)); };
+
+/* ---------- Hectáreas por tipo de labor ---------- */
+let GROUP_SIEMBRA_HA=false; try{ GROUP_SIEMBRA_HA=localStorage.getItem("mani-unificar-siembra-ha")==="1"; }catch(e){}
+function renderHaBars(rs){
+  document.getElementById("haGroup").setAttribute("aria-pressed",GROUP_SIEMBRA_HA);
+  const by={}; rs.forEach(r=>by[r.labor]=(by[r.labor]||0)+r.ha);
+  let items=Object.entries(by).filter(([,v])=>v>0).map(([k,v])=>{ const l=laborMap[k]||{key:k,code:"",name:k}; return {key:k,code:l.code,name:l.name,v}; });
+  const siem=items.filter(isSiembra);
+  if(GROUP_SIEMBRA_HA && siem.length){ items=items.filter(i=>!isSiembra(i)); items.push({key:"__s",code:"",name:"Siembras (todas)",v:siem.reduce((s,i)=>s+(noSumaHaSiembra(i)?0:i.v),0),grp:true,members:siem.length,inoc:siem.filter(noSumaHaSiembra).map(i=>i.name.toLowerCase())}); }
+  items.sort((a,b)=>b.v-a.v);
+  const max=items.length?items[0].v:1;
+  const fh=v=>Math.round(v).toLocaleString("es-AR")+" ha";
+  document.getElementById("haSub").textContent = GROUP_SIEMBRA_HA && siem.length
+    ? `Hectáreas de cada labor con los filtros aplicados. Las ${siem.length} labores de siembra están sumadas en una sola barra${siem.some(noSumaHaSiembra)?"; resiembra y plus inoculación no suman hectáreas porque se hacen sobre lo ya sembrado":""}.`
+    : "Hectáreas de cada labor con los filtros aplicados, de mayor a menor. No se suman entre labores.";
+  document.getElementById("haBars").innerHTML = items.length ? items.map(i=>`<div class="hb${i.grp?" grp":""}">
+      <div class="lbl"><span class="code">${esc(i.code)}</span>${esc(i.name)}${i.grp?`<small>${i.members} labores de siembra${i.inoc&&i.inoc.length?" · sin ha de "+i.inoc.join(" ni "):""}</small>`:""}</div>
+      <div class="track"><div class="fill" style="width:calc((100% - 90px) * ${(i.v/max).toFixed(4)})"></div><span class="val">${fh(i.v)}</span></div></div>`).join("")
+    : '<div class="empty">No hay registros con estos filtros.</div>';
+}
+document.getElementById("haGroup").onclick=()=>{ GROUP_SIEMBRA_HA=!GROUP_SIEMBRA_HA; try{localStorage.setItem("mani-unificar-siembra-ha",GROUP_SIEMBRA_HA?"1":"0");}catch(e){} renderHaBars(rows.filter(pass)); };
+
+let SORT={k:"t",dir:-1};
+/* Unificar en la tabla Resumen y en el gráfico de costo por hectárea (cada uno con sus propios interruptores) */
+const UNI={sumGS:false,sumGP:false,cphGS:false,cphGP:false};
+try{ Object.assign(UNI, JSON.parse(localStorage.getItem("mani-unificar-tabla")||"{}")); }catch(e){}
+const isPulvL = l => /^1\./.test(l.code||"");
+function groupStats(st, gs, gp){
+  let out=st.slice(); const mk=(name,test,haSkip)=>{
+    const m=out.filter(test); if(!m.length) return;
+    out=out.filter(x=>!test(x));
+    const t=m.reduce((a,x)=>a+x.t,0), ha=m.reduce((a,x)=>a+(haSkip&&haSkip(x)?0:x.ha),0);
+    out.push({key:"__"+name,code:"",name,color:"var(--accent)",t,ha,cph:ha?t/ha:0,n:m.reduce((a,x)=>a+x.n,0),grp:true,members:m.length,skipped:haSkip?m.filter(haSkip).map(x=>x.name.toLowerCase()):[]});
+  };
+  if(gs) mk("Siembras (todas)", isSiembraL, noSumaHaSiembra);
+  if(gp) mk("Pulverizaciones (todas)", isPulvL);
+  return out;
+}
+const grpNote = s => s.grp ? `<small>${s.members} labores${s.skipped&&s.skipped.length?" · sin ha de "+s.skipped.join(" ni "):""}</small>` : "";
+["sumGS","sumGP","cphGS","cphGP"].forEach(id=>{ const b=document.getElementById(id); b.setAttribute("aria-pressed",UNI[id]); b.onclick=()=>{ UNI[id]=!UNI[id]; b.setAttribute("aria-pressed",UNI[id]); try{localStorage.setItem("mani-unificar-tabla",JSON.stringify(UNI));}catch(e){} if(rows.length) renderTable(rows.filter(pass)); }; });
 function renderTable(rs){
-  const st=labors.map(l=>{ const x=rs.filter(r=>r.labor===l.key); return {...l,ha:x.reduce((s,r)=>s+r.ha,0),t:x.reduce((s,r)=>s+r.total,0),n:x.length}; }).filter(s=>s.n).sort((a,b)=>b.t-a.t);
-  const grand=st.reduce((a,x)=>a+x.t,0);
+  const st=labors.map(l=>{ const x=rs.filter(r=>r.labor===l.key); const ha=x.reduce((s,r)=>s+r.ha,0), t=x.reduce((s,r)=>s+r.total,0); return {...l,ha,t,cph:ha?t/ha:0,n:x.length}; }).filter(s=>s.n);
+  const base=st; const st2=groupStats(base, UNI.sumGS, UNI.sumGP);
+  const k=SORT.k, d=SORT.dir;
+  st2.sort((a,b)=> k==="name" ? d*((a.code+" "+a.name).localeCompare(b.code+" "+b.name,"es",{numeric:true})) : d*(a[k]-b[k]) || (b.t-a.t));
+  document.querySelectorAll(".sum-t th[data-sort]").forEach(th=>{ if(th.classList.contains("nosort")) return; th.setAttribute("aria-sort", th.dataset.sort===k ? (d<0?"descending":"ascending") : "none"); });
+  const fUnit = v => CUR==="USD" ? fmtPU(v) : fmt$(v);
+  const grand=st2.reduce((a,x)=>a+x.t,0);
   const pct=v=>grand?v/grand*100:0;
-  document.getElementById("tbody").innerHTML = st.length ? st.map(s=>`
-    <tr style="--c:${s.color}">
-      <td><div class="lab"><span class="sw"></span><span class="code">${esc(s.code)}</span><span>${esc(s.name)}</span></div></td>
-      <td class="ha">${fmtHa(s.ha)}</td><td>${fmt$(s.t)}</td><td class="pct">${pct(s.t).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})} %<div class="bar"><i style="width:${pct(s.t).toFixed(1)}%"></i></div></td><td>${s.ha?fmt$(s.t/s.ha):"—"}</td><td>${s.n}</td></tr>`).join("")
+  document.getElementById("tbody").innerHTML = st2.length ? st2.map(s=>`
+    <tr class="${s.grp?"grp":""}" style="--c:${s.color}">
+      <td><div class="lab"><span class="sw"></span>${s.code?`<span class="code">${esc(s.code)}</span>`:""}<span>${esc(s.name)}${grpNote(s)}</span></div></td>
+      <td class="cph" title="Total de la labor dividido sus hectáreas">${s.ha?fUnit(s.cph):"—"}</td>
+      <td class="ha">${fmtHa(s.ha)}</td><td>${fmt$(s.t)}</td>
+      <td class="pct">${pct(s.t).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})} %<div class="bar"><i style="width:${pct(s.t).toFixed(1)}%"></i></div></td>
+      <td>${s.n}</td></tr>`).join("")
     : `<tr><td colspan="6" class="empty">No hay registros con estos filtros.</td></tr>`;
+  renderCphBars(groupStats(base, UNI.cphGS, UNI.cphGP));
+}
+document.querySelectorAll(".sum-t th[data-sort] button").forEach(b=>b.onclick=()=>{
+  const k=b.closest("th").dataset.sort;
+  SORT = SORT.k===k ? {k,dir:-SORT.dir} : {k,dir:k==="name"?1:-1};
+  if(rows.length) renderTable(rows.filter(pass));
+});
+/* Fuera del gráfico de costo por hectárea: sus hectáreas no son reales (carretón, arreglo de caminos, reparaciones) */
+const noCph = l => /^(8|10)(\.|$)/.test(l.code||"") || /carret|arreglo\s*de\s*camin|reparacion/i.test(l.name||"");
+function renderCphBars(st){
+  const it=st.filter(s=>s.ha>0&&s.t>0&&!noCph(s)).sort((a,b)=>b.cph-a.cph), max=it.length?it[0].cph:1;
+  const fUnit = v => CUR==="USD" ? fmtPU(v) : fmt$(v);
+  document.getElementById("cphBars").innerHTML = it.length ? it.map(s=>`<div class="hb cph${s.grp?" grp":""}">
+      <div class="lbl">${s.code?`<span class="code">${esc(s.code)}</span>`:""}${esc(s.name)}${s.grp?grpNote(s).replace("<small>","<small style=\"display:block\">"):""}</div>
+      <div class="track"><div class="fill" style="width:calc((100% - 110px) * ${(s.cph/max).toFixed(4)})"></div><span class="val">${fUnit(s.cph)}</span></div></div>`).join("")
+    : '<div class="empty">No hay labores con hectáreas e importe con estos filtros.</div>';
+}
+
+/* ---------- Ranking de campos: total $ de labores ÷ hectáreas sembradas ---------- */
+function renderCampoRanks(rs){
+  const box=document.getElementById("campoRanks"), note=document.getElementById("rkNote");
+  if(!rows.some(r=>r.campo)){ box.hidden=true; note.textContent=""; return; }
+  box.hidden=false;
+  const sown={}, ings={};
+  rows.filter(passBase).forEach(r=>{ if(!r.campo) return; const l=laborMap[r.labor]||{};
+    if(isSiembraL(l) && !noSumaHaSiembra(l)) sown[r.campo]=(sown[r.campo]||0)+r.ha;
+    if(r.ing){ const m=ings[r.campo]||(ings[r.campo]={}); m[r.ing]=(m[r.ing]||0)+1; } });
+  const tot={}; rs.forEach(r=>{ if(r.campo) tot[r.campo]=(tot[r.campo]||0)+r.total; });
+  const all=Object.keys(tot).filter(c=>tot[c]>0);
+  const list=all.filter(c=>sown[c]>0).map(c=>({c, ing: ings[c]?Object.entries(ings[c]).sort((a,b)=>b[1]-a[1])[0][0]:"—", ha:sown[c], t:tot[c], cph:tot[c]/sown[c]}));
+  const fU = v => CUR==="USD" ? fmtPU(v) : fmt$(v);
+  const row=(x,i)=>`<tr><td>${i+1}</td><td>${esc(x.c)}</td><td>${esc(x.ing)}</td><td>${fU(x.cph)}</td><td>${fmtHa(x.ha)}</td></tr>`;
+  const empty='<tr><td colspan="5" class="empty">No hay campos con hectáreas sembradas e importe con estos filtros.</td></tr>';
+  const hi=list.slice().sort((a,b)=>b.cph-a.cph).slice(0,10), lo=list.slice().sort((a,b)=>a.cph-b.cph).slice(0,10);
+  document.getElementById("rkHigh").innerHTML = hi.length?hi.map(row).join(""):empty;
+  document.getElementById("rkLow").innerHTML = lo.length?lo.map(row).join(""):empty;
+  const sin=all.length-list.length;
+  note.textContent = `${list.length} campos en el ranking.` + (sin?` ${sin} campo${sin>1?"s":""} con importe pero sin hectáreas sembradas (siembras 2.x) no entra${sin>1?"n":""}.`:"") + " Resiembra y plus inoculación no suman hectáreas sembradas.";
 }
 
 function renderRank(rs){
@@ -524,7 +900,7 @@ function renderContList(){
   document.getElementById("clearCont").hidden=!F.cont;
   document.getElementById("contSub").textContent = F.cont
     ? `Filtrando todo el tablero por ${F.cont}. Tocalo de nuevo o usá "Ver todos los contratistas" para quitar el filtro.`
-    : `${arr.length} contratista${arr.length===1?"":"s"}, de mayor a menor total $. Tocá uno para filtrar todo el tablero por ese contratista.`;
+    : `${arr.length} contratista${arr.length===1?"":"s"}, de mayor a menor total ${CS}. Tocá uno para filtrar todo el tablero por ese contratista.`;
 }
 document.getElementById("clearCont").onclick=()=>{F.cont="";update();};
 
@@ -546,10 +922,24 @@ function renderFoot(extra){
   renderExcluded(extra);
 }
 
+function applyCurrency(){
+  CS = CUR==="USD" ? "U$S" : "$";
+  rows.forEach(r=>{ r.total = CUR==="USD" ? r.usd : r.ars; r.pu = CUR==="USD" ? r.puUsd : r.puArs; });
+  document.querySelectorAll(".cur").forEach(e=>e.textContent=CS);
+  document.querySelectorAll("#curSwitch button").forEach(b=>{ b.setAttribute("aria-pressed", b.dataset.cur===CUR); });
+  const u=document.querySelector('#curSwitch [data-cur="USD"]');
+  if(u){ u.disabled=!HAS_USD && rows.length>0; u.title = u.disabled ? "La planilla no tiene la columna TOTALU$S" : "Ver el tablero en dólares (columna TOTALU$S)"; }
+}
+document.querySelectorAll("#curSwitch button").forEach(b=>b.onclick=()=>{
+  if(b.disabled||CUR===b.dataset.cur) return;
+  CUR=b.dataset.cur; try{localStorage.setItem("mani-moneda",CUR);}catch(e){}
+  applyCurrency(); if(rows.length) update();
+});
+
 function update(){
   renderFilters();
   const rs=rows.filter(pass), ms=chartMonths();
-  renderKPIs(rs); renderLine(rs,ms); renderBars(rs,ms); renderTable(rs); renderRank(rs); renderContList();
+  renderKPIs(rs); renderCosts(); renderShare(); renderLine(rs,ms); renderBars(rs,ms); renderPie(rs); renderHaBars(rs); renderTable(rs); renderRank(rs); renderCampoRanks(rs); renderContList();
 }
 
 /* ================= Sincronización en vivo ================= */
@@ -574,7 +964,7 @@ function loadJSONP(){
     document.head.appendChild(s);
   });
 }
-const looksOK = t => { const h=norm((t.split(/\r?\n/)[0]||"")); return h.includes("LABOR") && h.includes("TOTAL"); };
+const looksOK = t => { const h=norm((parseCSV(String(t).slice(0,5000))[0]||[]).join(" ")); return h.includes("LABOR") && h.includes("TOTAL"); }; /* el encabezado puede tener saltos de línea dentro de comillas */
 let busy=false, lastExtra={sinFecha:0};
 async function sync(){
   if(busy) return; busy=true;
@@ -612,7 +1002,7 @@ setInterval(sync, REFRESH_MIN*60*1000);
 const ICON_MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', ICON_SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 function isDark(){ const t=document.documentElement.dataset.theme; return t ? t==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
 function paintThemeBtn(){ const d=isDark(); document.getElementById("themeIco").innerHTML=d?ICON_SUN:ICON_MOON; document.getElementById("themeTxt").textContent=d?"Modo claro":"Modo oscuro"; }
-function redrawCharts(){ if(rows.length){ const rs=rows.filter(pass), ms=chartMonths(); renderLine(rs,ms); renderBars(rs,ms); } }
+function redrawCharts(){ if(rows.length){ const rs=rows.filter(pass), ms=chartMonths(); renderLine(rs,ms); renderBars(rs,ms); renderPie(rs); } }
 try{ const s=localStorage.getItem("tema-mani"); if(s) document.documentElement.dataset.theme=s; }catch(e){}
 document.getElementById("theme").onclick=()=>{ const n=isDark()?"light":"dark"; document.documentElement.dataset.theme=n; try{localStorage.setItem("tema-mani",n);}catch(e){} paintThemeBtn(); redrawCharts(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ paintThemeBtn(); redrawCharts(); });
